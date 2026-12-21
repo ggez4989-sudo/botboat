@@ -2,10 +2,8 @@
 name: Build BoatBot
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,14 +17,14 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: 21
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.12'
 
-      - name: Build mod
+      - name: Build BoatBot
         run: gradle build
 
       - name: Upload JAR
